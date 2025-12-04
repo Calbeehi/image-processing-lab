@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Lab - Advanced Image Processing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-eye me-2"></i>Vision Lab
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-section="process">
+                            <i class="fas fa-magic me-1"></i>Process
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="panorama">
+                            <i class="fas fa-images me-1"></i>Panorama
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="about">
+                            <i class="fas fa-info-circle me-1"></i>About
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Image Processing</span> Lab
+                </h1>
+                <p class="hero-subtitle">Transform your images with 50+ powerful computer vision algorithms</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Operations</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">9</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">AI</span>
+                        <span class="stat-label">Powered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <!-- Process Section -->
+        <section id="process-section" class="content-section active">
+            <div class="row g-4">
+                <!-- Left Panel - Upload & Controls -->
+                <div class="col-lg-5">
+                    <!-- Upload Card -->
+                    <div class="card modern-card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-cloud-upload-alt me-2"></i>Upload Image</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="uploadForm">
+                                <div class="upload-zone" id="uploadZone">
+                                    <input type="file" class="d-none" id="image" name="image" accept="image/*">
+                                    <div class="upload-content">
+                                        <div class="upload-icon-wrapper">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                        </div>
+                                        <p class="upload-text">Drag & drop your image here</p>
+                                        <span class="upload-hint">or click to browse</span>
+                                        <span class="upload-formats">Supports: JPG, PNG, WebP</span>
+                                    </div>
+                                    <img id="previewImage" class="preview-image d-none" alt="Preview">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 mt-3" id="uploadBtn">
+                                    <i class="fas fa-upload me-2"></i>Upload Image
+                                </button>
+                            </form>
+                            <div id="uploadStatus" class="mt-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Operations Card -->
+                    <div class="card modern-card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-sliders-h me-2"></i>Operations</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="processForm">
+                                <!-- Category Selection -->
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-folder me-1"></i>Category
+                                    </label>
+                                    <select id="category" class="form-select modern-select">
+                                        <option value="digital_fundamentals">1️⃣ Digital Imaging Fundamentals</option>
+                                        <option value="enhancement">2️⃣ Image Enhancement (Point Processing)</option>
+                                        <option value="histogram">3️⃣ Histogram Processing</option>
+                                        <option value="spatial_filtering">4️⃣ Spatial Filtering</option>
+                                        <option value="frequency_domain">5️⃣ Frequency Domain Processing</option>
+                                        <option value="compression_lossless">6️⃣ PCA & Image Compression</option>
+                                        <option value="restoration_morphology">7️⃣ Restoration & Morphology</option>
+                                        <option value="segmentation_jpeg">8️⃣ Segmentation & JPEG</option>
+                                        <option value="face_detection">9️⃣ Face Detection</option>
+                                    </select>
+                                </div>
+
+                                <!-- Operation Selection -->
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-cog me-1"></i>Operation
+                                    </label>
+                                    <select id="operation" class="form-select modern-select" name="operation" required>
+                                    </select>
+                                </div>
+
+                                <!-- Dynamic Parameters -->
+                                <div id="params" class="params-container"></div>
+
+                                <button type="submit" class="btn btn-success w-100 mt-3" id="processBtn">
+                                    <i class="fas fa-play me-2"></i>Process Image
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Result -->
+                <div class="col-lg-7">
+                    <div class="card modern-card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="fas fa-image me-2"></i>Result</h5>
+                            <div class="result-actions">
+                                <button id="compareBtn" class="btn btn-outline-light btn-sm d-none me-2">
+                                    <i class="fas fa-columns me-1"></i>Compare
+                                </button>
+                                <a id="downloadBtn" class="btn btn-outline-light btn-sm d-none" download="result.jpg">
+                                    <i class="fas fa-download me-1"></i>Download
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body result-container">
+                            <div id="resultPlaceholder" class="result-placeholder">
+                                <div class="placeholder-icon">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                                <p class="placeholder-text">Your processed image will appear here</p>
+                                <span class="placeholder-hint">Upload an image and select an operation to begin</span>
+                            </div>
+                            <div id="compareView" class="compare-view d-none">
+                                <div class="compare-item">
+                                    <span class="compare-label">Original</span>
+                                    <img id="originalCompare" alt="Original">
+                                </div>
+                                <div class="compare-item">
+                                    <span class="compare-label">Processed</span>
+                                    <img id="processedCompare" alt="Processed">
+                                </div>
+                            </div>
+                            <img id="resultImage" class="result-image d-none" alt="Processed Image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panorama Section -->
+        <section id="panorama-section" class="content-section">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="card modern-card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-object-group me-2"></i>Panorama Stitching</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-box mb-4">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Upload multiple overlapping images to create a stunning panorama. For best results, use images with 30-50% overlap.</p>
+                            </div>
+                            <form id="panoramaForm">
+                                <div class="upload-zone panorama-upload" id="panoramaZone">
+                                    <input type="file" class="d-none" id="panoramaImages" name="images" multiple accept="image/*">
+                                    <div class="upload-content">
+                                        <div class="upload-icon-wrapper">
+                                            <i class="fas fa-layer-group"></i>
+                                        </div>
+                                        <p class="upload-text">Select multiple images</p>
+                                        <span class="upload-hint">Minimum 2 images required</span>
+                                    </div>
+                                </div>
+                                
+                                <div id="panoramaPreview" class="panorama-preview mt-3"></div>
+                                <div id="panoramaStatus" class="mt-3"></div>
+                                
+                                <button type="submit" class="btn btn-info w-100 mt-3" id="panoramaBtn">
+                                    <span id="panoramaBtnText"><i class="fas fa-wand-magic-sparkles me-2"></i>Create Panorama</span>
+                                    <span id="panoramaSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card modern-card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="fas fa-panorama me-2"></i>Panorama Result</h5>
+                            <a id="downloadPanoramaBtn" class="btn btn-outline-light btn-sm d-none" download="panorama.jpg">
+                                <i class="fas fa-download me-1"></i>Download
+                            </a>
+                        </div>
+                        <div class="card-body result-container">
+                            <div id="panoramaPlaceholder" class="result-placeholder">
+                                <div class="placeholder-icon">
+                                    <i class="fas fa-panorama"></i>
+                                </div>
+                                <p class="placeholder-text">Your panorama will appear here</p>
+                            </div>
+                            <img id="panoramaResult" class="result-image d-none" alt="Panorama">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about-section" class="content-section">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card modern-card">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-5">
+                                <div class="about-icon-wrapper mb-4">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                                <h2 class="fw-bold mb-2">About Vision Lab</h2>
+                                <p class="text-muted">A comprehensive image processing toolkit based on VJU Computer Vision Course</p>
+                            </div>
+
+                            <!-- Course Topics -->
+                            <h5 class="text-center mb-4"><i class="fas fa-book-open me-2"></i>Course Topics Covered</h5>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                                            <i class="fas fa-image"></i>
+                                        </div>
+                                        <h6>1. Digital Imaging Fundamentals</h6>
+                                        <p>Grayscale, Negative, Color Space Conversions (RGB, YCbCr, HSV), Bit Plane Slicing</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon bg-warning">
+                                            <i class="fas fa-sun"></i>
+                                        </div>
+                                        <h6>2. Image Enhancement</h6>
+                                        <p>Logarithmic, Power-law, Contrast Stretching, Brightness, Auto Contrast</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon bg-info">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </div>
+                                        <h6>3. Histogram Processing</h6>
+                                        <p>Histogram Equalization, CLAHE, Histogram Matching, Visualization</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon bg-success">
+                                            <i class="fas fa-th"></i>
+                                        </div>
+                                        <h6>4. Spatial Filtering</h6>
+                                        <p>Mean, Median, Gaussian, Bilateral, Laplacian, Sobel, Canny, Noise Addition</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                                            <i class="fas fa-wave-square"></i>
+                                        </div>
+                                        <h6>5. Frequency Domain</h6>
+                                        <p>DFT, Ideal/Butterworth/Gaussian Low-pass & High-pass Filters</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                            <i class="fas fa-compress-arrows-alt"></i>
+                                        </div>
+                                        <h6>6. PCA & Compression</h6>
+                                        <p>PCA Compression, Huffman Encoding, Run-Length Encoding</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon bg-danger">
+                                            <i class="fas fa-tools"></i>
+                                        </div>
+                                        <h6>7. Restoration & Morphology</h6>
+                                        <p>Wiener Filter, Inpainting, Dilation, Erosion, Opening, Closing, Top-hat</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon bg-secondary">
+                                            <i class="fas fa-puzzle-piece"></i>
+                                        </div>
+                                        <h6>8. Segmentation & JPEG</h6>
+                                        <p>Thresholding, K-Means, Watershed, GrabCut, JPEG Compression</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card">
+                                        <div class="feature-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                                            <i class="fas fa-user-circle"></i>
+                                        </div>
+                                        <h6>9. Face Detection</h6>
+                                        <p>Haar Cascade Face & Eye Detection</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-5">
+
+                            <div class="text-center">
+                                <p class="text-muted mb-3">Built with ❤️ for VJU Computer Vision Course</p>
+                                <div class="tech-stack">
+                                    <span class="tech-badge"><i class="fab fa-python me-1"></i>Python</span>
+                                    <span class="tech-badge"><i class="fas fa-flask me-1"></i>Flask</span>
+                                    <span class="tech-badge"><i class="fas fa-eye me-1"></i>OpenCV</span>
+                                    <span class="tech-badge"><i class="fas fa-calculator me-1"></i>NumPy</span>
+                                    <span class="tech-badge"><i class="fab fa-bootstrap me-1"></i>Bootstrap</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="fas fa-code me-1"></i> Vision Lab © 2024 | Mai Anh - Computer Vision Project
+            </p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay d-none">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Processing your image...</p>
+            <span class="loading-hint">This may take a few seconds</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
