@@ -8,7 +8,7 @@
 
 ### http://52.62.185.155/
 
-## ![hình ảnh demo](frontend/image.png) />
+## ![hình ảnh demo](frontend/image.png)
 
 ## 🚀 Tính Năng
 
